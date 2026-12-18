@@ -36,6 +36,7 @@ export function Clover(props) {
       <circle cx="17.7" cy="12" r="5.4" />
       <circle cx="12" cy="17.7" r="5.4" />
       <circle cx="6.3" cy="12" r="5.4" />
+      <circle cx="12" cy="12" r="2" />
     </svg>
   );
 }
