@@ -6,10 +6,10 @@ const base =
 const variants = {
   primary:
     "bg-linear-to-r from-volt to-violet text-white shadow-[0_12px_32px_-12px_rgba(77,124,255,0.9)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(157,107,255,0.95)]",
-  ghost: "glass text-fg hover:-translate-y-0.5 hover:border-volt/60 hover:bg-white/[0.07]",
+  ghost: "glass text-fg hover:-translate-y-0.5 hover:border-volt/60 hover:bg-white/70",
   light: "bg-polaroid text-ink hover:-translate-y-0.5 hover:bg-white",
   outline: "border border-pen/20 text-pen hover:border-pen hover:bg-pen hover:text-polaroid",
-  disabled: "border border-white/10 text-faint cursor-not-allowed",
+  disabled: "border border-fg/15 text-faint cursor-not-allowed",
 };
 
 /**

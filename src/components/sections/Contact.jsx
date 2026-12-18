@@ -178,9 +178,9 @@ export default function Contact() {
                   <a
                     href={href}
                     {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                    className="glass group flex items-center gap-4 rounded-2xl p-4 transition-all duration-300 hover:border-volt/50 hover:bg-white/[0.05]"
+                    className="glass group flex items-center gap-4 rounded-2xl p-4 transition-all duration-300 hover:border-volt/50 hover:bg-white/70"
                   >
-                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-volt/25 to-violet/25 text-fg ring-1 ring-white/10">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-volt/25 to-violet/25 text-fg ring-1 ring-fg/10">
                       <Icon className="size-5" />
                     </span>
                     <span className="min-w-0 flex-1">

@@ -22,7 +22,7 @@ export default function ProjectCard({ project, index }) {
       {/* the polaroid: tilted, straightens when you hover */}
       <div
         style={{ "--tilt": `${tilt}deg` }}
-        className="relative rotate-[var(--tilt)] rounded-[3px] bg-polaroid p-3 pb-5 shadow-[0_34px_60px_-28px_rgba(0,0,0,0.95)] transition-[rotate,translate] duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-0"
+        className="relative rotate-[var(--tilt)] rounded-[3px] bg-polaroid p-3 pb-5 shadow-[0_30px_50px_-26px_rgba(0,0,0,0.45)] transition-[rotate,translate] duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-0"
       >
         {/* tape */}
         <span
@@ -39,7 +39,7 @@ export default function ProjectCard({ project, index }) {
           </span>
         )}
 
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-ink">
+        <div className="on-dark relative aspect-[4/3] overflow-hidden rounded-[2px] bg-ink">
           {project.image ? (
             <img
               src={withBase(project.image)}
@@ -70,7 +70,7 @@ export default function ProjectCard({ project, index }) {
 
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
           {project.tech.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-volt-soft">
+            <li key={t} className="rounded-full border border-line bg-white/50 px-3 py-1 font-mono text-[11px] text-volt-soft">
               {t}
             </li>
           ))}

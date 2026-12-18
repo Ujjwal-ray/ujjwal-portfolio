@@ -35,7 +35,7 @@ function CardTitle({ children }) {
 }
 
 function Skeleton({ className = "" }) {
-  return <div className={`animate-pulse rounded-lg bg-white/[0.06] ${className}`} />;
+  return <div className={`animate-pulse rounded-lg bg-fg/[0.07] ${className}`} />;
 }
 
 function ProfileCard({ gh, loading }) {
@@ -65,7 +65,7 @@ function ProfileCard({ gh, loading }) {
 
       <dl className="mt-6 grid grid-cols-3 gap-3">
         {stats.map(([label, value]) => (
-          <div key={label} className="flex flex-col-reverse rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-center">
+          <div key={label} className="flex flex-col-reverse rounded-xl border border-fg/10 bg-white/40 p-3 text-center">
             <dt className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">{label}</dt>
             <dd className="font-wide text-2xl text-fg">{loading ? "·" : (value ?? "–")}</dd>
           </div>
@@ -118,7 +118,7 @@ function Languages({ repos, loading }) {
                   </span>
                   <span className="font-mono text-xs text-muted">{pct}%</span>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-fg/[0.08]">
                   <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
                 </div>
               </li>
@@ -234,7 +234,7 @@ export default function GitHub() {
                     "Current streak": `${stats.current} day${stats.current === 1 ? "" : "s"}`,
                     "Busiest day": stats.best,
                   }).map(([label, value]) => (
-                    <div key={label} className="flex flex-col-reverse rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
+                    <div key={label} className="flex flex-col-reverse rounded-xl border border-fg/10 bg-white/40 p-4">
                       <dt className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">{label}</dt>
                       <dd className="text-lg font-bold text-fg">{value}</dd>
                     </div>

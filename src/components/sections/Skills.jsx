@@ -27,7 +27,7 @@ function SkillCard({ skill, number, delay }) {
       onPointerMove={onPointerMove}
       className="spotlight glass group relative flex items-center gap-3.5 overflow-hidden rounded-2xl p-4 transition-colors duration-300 hover:border-volt/50"
     >
-      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/[0.04] ring-1 ring-white/10 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-6 group-hover:scale-105">
+      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/60 ring-1 ring-fg/10 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-6 group-hover:scale-105">
         {skill.icon ? (
           <img
             src={skill.icon}

@@ -54,7 +54,7 @@ export default function Navbar() {
         className={cn(
           "relative z-10 mx-auto flex max-w-5xl items-center justify-between rounded-full py-2 pl-5 pr-2 transition-all duration-500",
           scrolled || open
-            ? "glass bg-paper/60 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]"
+            ? "glass bg-paper/70 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.3)]"
             : "border border-transparent",
         )}
       >
@@ -80,7 +80,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-white/[0.08] ring-1 ring-white/10"
+                      className="absolute inset-0 rounded-full bg-fg/[0.06] ring-1 ring-fg/10"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -93,7 +93,7 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white md:inline-flex"
+          className="hidden items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-ink md:inline-flex"
         >
           Let's talk <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>

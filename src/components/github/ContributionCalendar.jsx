@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "../../lib/utils.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const LEVELS = ["bg-white/[0.06]", "bg-volt/30", "bg-volt/55", "bg-volt/80", "bg-volt-soft"];
+const LEVELS = ["bg-fg/[0.08]", "bg-volt/30", "bg-volt/55", "bg-volt/80", "bg-volt-soft"];
 
 const parse = (iso) => new Date(`${iso}T00:00:00`);
 

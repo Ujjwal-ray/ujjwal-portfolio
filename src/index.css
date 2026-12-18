@@ -9,22 +9,23 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-hand: "Caveat", "Segoe Print", cursive;
 
-  --color-ink: #04050a; /* the black name band */
-  --color-paper: #0a0d1a; /* page background (dark grid paper) */
-  --color-panel: #0f1426; /* raised surfaces */
-  --color-line: #1d2442; /* borders and rules */
-  --color-fg: #e9ecf6; /* main text */
-  --color-muted: #9aa2c0; /* secondary text */
-  --color-faint: #6b7397; /* small print */
-  --color-volt: #4d7cff; /* electric blue accent */
-  --color-volt-soft: #8fb0ff; /* lighter blue, for text on dark */
-  --color-violet: #9d6bff; /* purple accent */
-  --color-polaroid: #eceae3; /* polaroid frames */
+  --color-ink: #04050a; /* the black name band, app-screen mockups */
+  --color-paper: #ececec; /* page background: light grid paper (before its crumple shading) */
+  --color-panel: #f6f6f4; /* raised surfaces */
+  --color-line: #c6c6c6; /* borders and rules */
+  --color-fg: #1a1a1a; /* main text: black ink */
+  --color-muted: #454545; /* secondary text */
+  --color-faint: #636363; /* small print */
+  --color-volt: #3a66f0; /* electric blue accent */
+  --color-volt-soft: #2348c2; /* deeper blue, for blue text on paper */
+  --color-violet: #8a52f7; /* purple accent */
+  --color-polaroid: #faf9f5; /* polaroid frames */
   --color-pen: #1b2140; /* handwriting on polaroids */
 
   --animate-marquee: marquee 42s linear infinite;
   --animate-spin-slow: spin-slow 14s linear infinite;
   --animate-blink: blink 1.05s steps(1) infinite;
+  --animate-blink-eyes: blink-eyes 5.2s steps(1) 2.6s infinite;
 }
 
 @keyframes marquee {
@@ -37,6 +38,16 @@
     transform: rotate(360deg);
   }
 }
+/* the sketch blinks: eyes shut for ~150ms, with a quick double blink now and then */
+@keyframes blink-eyes {
+  0% { opacity: 0; }
+  55% { opacity: 1; }
+  58% { opacity: 0; }
+  94% { opacity: 1; }
+  96.5% { opacity: 0; }
+  98% { opacity: 1; }
+  100% { opacity: 0; }
+}
 @keyframes blink {
   50% {
     opacity: 0;
@@ -46,7 +57,7 @@
 /* ─── Base ───────────────────────────────────────────────────── */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -59,30 +70,30 @@
   body {
     @apply bg-paper text-fg font-sans antialiased;
     overflow-x: clip;
-    /* the graph-paper grid from the reference, redrawn in blue-on-navy */
+    /* graph paper, like the reference cover */
     background-image:
-      linear-gradient(rgb(120 145 255 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(120 145 255 / 0.06) 1px, transparent 1px);
-    background-size: 26px 26px;
+      linear-gradient(rgb(0 0 0 / 0.085) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(0 0 0 / 0.085) 1px, transparent 1px);
+    background-size: clamp(28px, 3.55vw, 56px) clamp(28px, 3.55vw, 56px);
     background-position: center top;
-  }
-
-  /* paper grain + soft ambient glow, fixed behind everything */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(70rem 40rem at 12% -12%, rgb(77 124 255 / 0.14), transparent 62%),
-      radial-gradient(55rem 35rem at 105% 35%, rgb(157 107 255 / 0.09), transparent 60%);
   }
 
   #root {
     position: relative;
-    z-index: 1;
+  }
+
+  /* crumpled-paper shading, laid over the whole page (ink, sketch and cards
+     included) so it scrolls with the paper. Below the navbar (z-50). */
+  #root::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .005' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='18'%3E%3CfeDistantLight azimuth='235' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='1600' height='1000' filter='url(%23c)'/%3E%3C/svg%3E")
+      center top / 1600px 1000px repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.6;
   }
 
   ::selection {
@@ -115,13 +126,33 @@
     line-height: 0.9;
   }
 
+  /* Dark objects lying on the paper (app-screen mockups, the code card,
+     the black name band) keep the original dark-theme colours inside. */
+  .on-dark {
+    --color-paper: #0a0d1a;
+    --color-panel: #0f1426;
+    --color-line: #1d2442;
+    --color-fg: #e9ecf6;
+    --color-muted: #9aa2c0;
+    --color-faint: #6b7397;
+    --color-volt: #4d7cff;
+    --color-volt-soft: #8fb0ff;
+    --color-violet: #9d6bff;
+    color: var(--color-fg);
+    color-scheme: dark;
+  }
+  .on-dark .glass {
+    background: rgb(255 255 255 / 0.035);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+
   .kicker {
     @apply font-mono text-xs uppercase tracking-[0.2em] text-muted;
   }
 
   .glass {
-    background: rgb(255 255 255 / 0.035);
-    border: 1px solid rgb(255 255 255 / 0.08);
+    background: rgb(255 255 255 / 0.5);
+    border: 1px solid rgb(0 0 0 / 0.09);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
   }
@@ -179,7 +210,7 @@
 
   /* form fields */
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-fg placeholder:text-faint transition-colors duration-200 outline-none focus:border-volt focus:ring-4 focus:ring-volt/20;
+    @apply w-full rounded-xl border border-fg/15 bg-white/60 px-4 py-3 text-fg placeholder:text-faint transition-colors duration-200 outline-none focus:border-volt focus:ring-4 focus:ring-volt/20;
   }
   .field[aria-invalid="true"] {
     @apply border-rose-400/70 focus:ring-rose-400/20;
@@ -189,6 +220,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-spin-slow,
+  .animate-blink-eyes,
   .caret {
     animation: none !important;
   }
