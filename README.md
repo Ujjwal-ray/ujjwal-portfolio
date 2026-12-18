@@ -40,7 +40,9 @@ Text, links, skills, projects and the timeline all come from there; most of it i
 1. Put the picture in the `public/` folder, e.g. `public/profile.jpg`. A portrait (taller than wide) looks best.
 2. In `portfolio.js`, set `photo: "/profile.jpg"`.
 
-It then appears inside the **O** of PORTFOLIO and in the About section.
+It then appears in the About section.
+
+The ink sketch that stands in for the **O** of PORTFOLIO is `public/portrait-sketch.webp`, set by `portrait` in `portfolio.js`. Its background is transparent around the head, so the grid paper shows through.
 
 ### Your resume
 

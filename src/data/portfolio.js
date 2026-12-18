@@ -47,7 +47,14 @@ export const profile = {
 
   // Your photo: put the file in the public/ folder, then write its name here,
   // e.g. photo: "/profile.jpg". Leave it empty to show the illustrated card.
-  photo: "", // ← ADD
+  photo: "/ujjwal-portrait.webp",
+
+  // The ink sketch that stands in for the "O" of PORTFOLIO at the top of the page.
+  portrait: "/portrait-sketch.webp",
+  portraitBlink: "/portrait-sketch-blink.webp", // the same eyes drawn closed, for the blink
+
+  // The red-edged cut-out stuck on the black name band.
+  bandPhoto: "/ujjwal-sticker.webp",
 
   // Your CV, in the public/ folder. Empty = the button says "Request Resume".
   resume: "/resume.pdf",
@@ -57,9 +64,9 @@ export const profile = {
 /* ─── About (the "HELLO" section) ──────────────────────────────── */
 export const about = {
   paragraphs: [
-    "I'm a B.Tech Information Technology student at RCC Institute of Information Technology (RCCIIT), passionate about full-stack web and app development.",
-    "I like building complete products end to end: JalSetu connects people with local water suppliers, Trip-buddy plans trips with AI-suggested itineraries, and my e-commerce platform recommends products with AI.",
-    "Beyond code, I enjoy leading teams and taking part in competitions and hackathons. I'm especially interested in blending creativity, technology and AI to solve real-world problems.",
+    "I'm a B.Tech IT student at RCCIIT, passionate about full-stack web and app development.",
+    "I build complete products end to end, from JalSetu and Trip-buddy to an AI-powered e-commerce platform.",
+    "Beyond code, I enjoy leading teams, hackathons and blending creativity, technology and AI to solve real problems.",
   ],
   enjoys: [
     { title: "Full-stack building", text: "Taking an idea from the database all the way to the interface." },
@@ -98,7 +105,7 @@ export const contact = {
 /* ─── Skills ───────────────────────────────────────────────────── */
 // Grouped like your resume. To add a skill, copy a line into a group.
 // `icon` is optional: without one, the card shows the skill's initials.
-// `invert: true` turns a black logo white so it shows on the dark background.
+// `invert: true` flips a logo's colours (black <-> white) if one ever gets lost on the paper.
 export const skillGroups = [
   {
     title: "Frontend",
@@ -115,7 +122,7 @@ export const skillGroups = [
     title: "Backend",
     items: [
       { name: "Node.js", icon: nodejsIcon },
-      { name: "Express.js", icon: expressIcon, invert: true },
+      { name: "Express.js", icon: expressIcon },
       { name: "MongoDB", icon: mongodbIcon },
       { name: "Firebase", icon: firebaseIcon },
       { name: "Supabase", icon: supabaseIcon },
@@ -137,7 +144,7 @@ export const skillGroups = [
     title: "Tools",
     items: [
       { name: "Git", icon: gitIcon },
-      { name: "GitHub", icon: githubIcon, invert: true },
+      { name: "GitHub", icon: githubIcon },
       { name: "VS Code", icon: vscodeIcon },
       { name: "Figma", icon: figmaIcon },
       { name: "Canva", icon: canvaIcon },
