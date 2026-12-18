@@ -12,7 +12,7 @@ function seeded(seed) {
   };
 }
 
-function tearPaths(seed, points = 84) {
+export function tearPaths(seed, points = 84) {
   const rand = seeded(seed);
   const width = 1200;
   const step = width / points;
